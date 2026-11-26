@@ -21,5 +21,16 @@ const storage = new CloudinaryStorage({
   },
 });
 
+const bannerStorage = new CloudinaryStorage({
+  cloudinary,
+  params: {
+    folder: "momos-melody",
+    allowed_formats: ["jpg", "jpeg", "png", "webp"],
+    transformation: [{ width: 2000, crop: "limit", quality: "auto:good" }],
+  },
+});
+
+export const uploadBanner = multer({ storage: bannerStorage });
+
 export const upload = multer({ storage });
 export default cloudinary;

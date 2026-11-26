@@ -6,7 +6,7 @@ import {
   updateBanner,
   deleteBanner,
 } from "../controllers/bannerController.js";
-import { upload } from "../config/cloudinary.js";
+import { uploadBanner } from "../config/cloudinary.js";
 import authMiddleware, {
   adminMiddleware,
 } from "../middleware/authMiddleware.js";
@@ -20,16 +20,17 @@ router.post(
   "/",
   authMiddleware,
   adminMiddleware,
-  upload.single("image"),
+  uploadBanner.single("image"),
   createBanner,
 );
 router.put(
   "/:id",
   authMiddleware,
   adminMiddleware,
-  upload.single("image"),
+  uploadBanner.single("image"),
   updateBanner,
 );
+
 router.delete("/:id", authMiddleware, adminMiddleware, deleteBanner);
 
 export default router;
