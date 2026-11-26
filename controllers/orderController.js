@@ -11,7 +11,7 @@ import { PLAN_PRICE } from "../config/mailClubPricing.js";
 import { escapeHtml } from "../utils/escapeHtml.js";
 
 const calcDeliveryFee = (subtotal) => {
-  const FREE_SHIP_THRESHOLD = 300000;
+  const FREE_SHIP_THRESHOLD = 200000;
   const FLAT_FEE = 20000;
   return subtotal >= FREE_SHIP_THRESHOLD ? 0 : FLAT_FEE;
 };
