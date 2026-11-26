@@ -16,7 +16,7 @@ const storage = new CloudinaryStorage({
     folder: "momos-melody",
     allowed_formats: ["jpg", "jpeg", "png", "webp"],
     transformation: [
-      { width: 800, height: 800, crop: "limit", quality: "auto" },
+      { width: 1914, height: 822, crop: "limit", quality: "auto" },
     ],
   },
 });
